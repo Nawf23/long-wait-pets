@@ -14,8 +14,8 @@
 # 3. Tests the model honestly: 5-fold cross-validation **grouped by rescuer**, so the same rescuer never appears
 #    in both the training and the test fold. We also show how much a naive split would overstate the score.
 # 4. Compares against two baselines, checks calibration, and checks the score separately for dogs, cats and age groups.
-# 5. Exports everything the web app needs: `pets.json`, `model.json` (a small model that runs in the browser),
-#    `metrics.json` and small photos, zipped as `site_export.zip`.
+# 5. Exports what the web app needs: `model.json` (a small model that runs in the browser) and `metrics.json`.
+#    The pet list and photos are only written when `EXPORT_PETS = True`, so contest data isn't offered as a download here.
 #
 # **Target.** `AdoptionSpeed` is 0 (same day) to 4 (not adopted after 100 days). We call a pet *long-wait* when
 # `AdoptionSpeed == 4`. We also report the full 0-4 ordinal score (quadratic weighted kappa) for comparison with
@@ -46,6 +46,7 @@ N_FOLDS = 5
 N_TEXT_COMPONENTS = 16
 N_SPONSOR_PETS = 60          # how many pets go on the sponsor page
 TOP_SHARE = 0.10             # "the pets we would feature" = top 10% by predicted risk
+EXPORT_PETS = False          # True also writes pets.json and photos for the website. Off here, so contest data is not offered as a download
 np.random.seed(SEED)
 
 INPUT_DIR = Path(os.environ.get("PETFINDER_INPUT", "/kaggle/input"))
@@ -437,7 +438,7 @@ pets = []
 for idx, r in cand.iterrows():
     pid = str(r["PetID"])
     photo = None
-    if Image is not None and pid in photo_index:
+    if EXPORT_PETS and Image is not None and pid in photo_index:
         try:
             im = Image.open(photo_index[pid][1]).convert("RGB")
             im.thumbnail((480, 480))
@@ -487,7 +488,11 @@ metrics = {
     "sponsorPets": len(pets),
 }
 
-json.dump(pets, open(OUT_DIR / "pets.json", "w"), ensure_ascii=False, indent=1)
+if EXPORT_PETS:
+    json.dump(pets, open(OUT_DIR / "pets.json", "w"), ensure_ascii=False, indent=1)
+else:
+    shutil.rmtree(OUT_DIR / "photos", ignore_errors=True)
+    print("Pet list and photos not exported. Set EXPORT_PETS = True to build them for the website.")
 json.dump(model, open(OUT_DIR / "model.json", "w"), indent=1)
 json.dump(metrics, open(OUT_DIR / "metrics.json", "w"), indent=1)
 zip_path = WORK_DIR / "site_export.zip"
@@ -498,7 +503,7 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
             rel = p.relative_to(OUT_DIR)
             z.write(p, Path("data") / rel if p.suffix == ".json" else rel)
 size_mb = sum(p.stat().st_size for p in OUT_DIR.rglob("*") if p.is_file()) / 1e6
-print(f"Exported {len(pets)} pets, {len(list((OUT_DIR / 'photos').glob('*.jpg')))} photos, {size_mb:.2f} MB -> {zip_path}")
+print(f"Ranked {len(pets)} pets for the sponsor page. Exported {len(list((OUT_DIR / 'photos').glob('*.jpg')))} photos, {size_mb:.2f} MB -> {zip_path}")
 
 # %% [markdown]
 # ## 8. Sanity checks and summary

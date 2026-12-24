@@ -20,7 +20,7 @@ The pet listings (`web/data/pets.json`) and photos (`web/photos/`) aren't in thi
 
 ## Run it locally
 
-1. Run the notebook on Kaggle with the contest data attached. It writes `site_export.zip`.
+1. Run the notebook on Kaggle with the contest data attached and `EXPORT_PETS = True` in the first code cell. It writes `site_export.zip`.
 2. Unzip it, then copy `data/pets.json` into `web/data/` and the `photos` folder into `web/`.
 3. From the project folder, start a local server:
 

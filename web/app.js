@@ -121,8 +121,8 @@ function openPet(id) {
       <p>${esc(p.description) || '<span class="muted">No description on the listing yet.</span>'}</p>
       <div class="why"><strong>${pct(p.risk)} predicted chance of waiting 100+ days.</strong>
         ${p.reasons.length ? `What's working against ${esc(callName(p))}: ${p.reasons.map(esc).join(", ").toLowerCase()}.` : ""}</div>
-      <div class="progress"><div style="width:${Math.min(100, (100 * raised) / p.goal)}%"></div></div>
-      <div class="progress-label">${money(raised)} of ${money(p.goal)} raised. The goal covers vaccines, food and boosted promotion for about 3 months.</div>
+      <div class="progress"><div id="dlg-bar" style="width:${Math.min(100, (100 * raised) / p.goal)}%"></div></div>
+      <div class="progress-label"><span id="dlg-raised">${money(raised)}</span> of ${money(p.goal)} raised. The goal covers vaccines, food and boosted promotion for about 3 months.</div>
       <form class="sponsor-form" id="sponsor-form">
         <h3 style="margin-top:16px">Sponsor ${esc(callName(p))}</h3>
         <div class="amounts" role="group" aria-label="Amount">
@@ -160,6 +160,9 @@ function openPet(id) {
     const list = loadSponsorships();
     list.push({ petId: p.id, petName: p.name, amount, recurring, name: $("#sponsor-name", dlg).value.trim(), ref: res.ref, at: new Date().toISOString() });
     saveSponsorships(list);
+    const nowRaised = raisedFor(p.id);
+    $("#dlg-bar", dlg).style.width = `${Math.min(100, (100 * nowRaised) / p.goal)}%`;
+    $("#dlg-raised", dlg).textContent = money(nowRaised);
     form.remove();
     $("#sponsor-result", dlg).innerHTML = `<div class="receipt"><strong>Thank you! ${money(amount)}${recurring ? " a month" : ""} for ${esc(callName(p))}.</strong>
       <div class="muted">Reference ${esc(res.ref)} · ${esc(PaymentProvider.name)} payment</div>

@@ -88,4 +88,4 @@ All money goes through one function, `PaymentProvider.charge({ amount, petId, re
 
 ## AI tools used
 
-The code, notebook and this write-up were drafted with Claude (Anthropic) and Claude Code. I reviewed, ran and tested every part. The contest allows AI coding tools.
+The code, notebook and this write-up were drafted with Claude (Anthropic) and Claude Code, and the demo video was edited with Claude, with a voiceover from Google AI Studio. I reviewed, ran and tested every part. The contest allows AI coding tools.
