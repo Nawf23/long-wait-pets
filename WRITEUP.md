@@ -1,12 +1,6 @@
-<!--
-DRAFT for the Kaggle Writeup (limit 1,500 words). Model numbers are from the Dec 24 run on the real contest data.
-Still to fill: [YOUTUBE_LINK], [NOTEBOOK_LINK] and [GITHUB_LINK].
-Delete this comment before pasting.
--->
-
 # Long-Wait Pets: sponsor the pets most likely to wait for a home
 
-**Live demo:** https://long-wait-pets.pages.dev · **Video:** [YOUTUBE_LINK] · **Notebook:** [NOTEBOOK_LINK] · **Code:** [GITHUB_LINK]
+**Live demo:** https://long-wait-pets.pages.dev · **Video:** https://youtu.be/INxQcmTsvKQ · **Notebook:** https://www.kaggle.com/code/victornawf/long-wait-pets-predict-and-sponsor-long-stay-pets · **Code:** https://github.com/Nawf23/long-wait-pets
 
 ## The problem
 
@@ -89,3 +83,5 @@ All money goes through one function, `PaymentProvider.charge({ amount, petId, re
 ## AI tools used
 
 The code, notebook and this write-up were drafted with Claude (Anthropic) and Claude Code, and the demo video was edited with Claude, with a voiceover from Google AI Studio. I reviewed, ran and tested every part. The contest allows AI coding tools.
+
+Pet listings and photos are from PetFinder.my's starter datasets.
