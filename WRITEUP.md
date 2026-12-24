@@ -22,7 +22,7 @@ The same model helps before a listing goes live. A **rescuer tool** scores a dra
 
 1. **Sponsor page:** 58 of the 60 pets the model ranks most likely to wait longest (two were removed in a manual check). Each card shows a photo, age, location, a wait-risk badge, the top reasons in plain words ("Older age · Few photos · Listing description") and a progress bar toward a goal (RM 90 for cats, RM 120 for dogs, about three months of care).
 2. **Sponsor checkout:** a one-off or monthly amount, with an optional name shown to the rescuer. The donor gets a receipt and the pet's bar moves. Payments are simulated in this demo, and every payment goes through one `PaymentProvider.charge()` hook (below).
-3. **Rescuer tool:** a form with the fields a rescuer already fills in. The risk updates as you type, with the top four changes ranked by how many points they cut. It doesn't rank vaccinating, deworming or neutering: they are always worth doing for the pet's health, but the model can't show they shorten the wait, because in this data those pets also tend to be older.
+3. **Rescuer tool:** a form with the fields a rescuer already fills in. The risk updates as you type, with the top four changes ranked by how many points they cut. It doesn't rank vaccinating, deworming or neutering: they are always worth doing for the pet's health, but this data shows patterns, not what causes a shorter wait.
 4. **How it works:** the test results, the calibration chart, the fairness checks and the running cost, all read live from the notebook's `metrics.json`, so the page and the write-up can't drift apart.
 
 ## Data science and testing
