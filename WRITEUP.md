@@ -4,13 +4,13 @@
 
 ## The problem
 
-Most pets on PetFinder.my find a home within a month. About 28% wait more than 100 days, and those are the pets that cost rescuers the most in food, vet bills and space. Today, donations mostly follow the cutest photos, and those pets are usually adopted fastest anyway. The pets who need support the longest get the least of it.
+In the contest data, about half of pets find a home within a month, but 28% wait more than 100 days. Every extra week means more food, care and space for their rescuers. Donations don't naturally reach the neediest: across eight studies, donors often chose beautiful recipients over needier ones, especially when deciding on instinct ([Cryder, Botti and Simonyan, 2017](https://doi.org/10.1509/jmr.14.0658)). When they stopped to think, they leaned toward need. That's why every pet here comes with its wait risk and the reasons behind it.
 
 ## The idea
 
 Predict, on the day a pet is listed, how likely it is to wait 100+ days. Then put those pets in front of donors and let people **sponsor a specific pet** while it waits. A sponsorship pays for that pet's vaccines, food and boosted placement on the adoption site, and the donor follows the pet until it's adopted.
 
-The same model helps before a listing goes live. A **rescuer tool** scores a draft listing in the browser and shows which changes cut the predicted wait most, such as more photos, a longer description or a name. That turns the model into fewer long waits, not only more money for them.
+The same model helps before a listing goes live. A **rescuer tool** scores a draft listing in the browser and shows which changes cut the predicted wait most, such as more photos, a longer description or a name.
 
 ## What the app does
 
@@ -50,11 +50,11 @@ The number that matters for fundraising is precision in the top 10%: of the pets
 ## Who pays, and fundraising potential
 
 - **Donors pay.** They make one-off or monthly sponsorships of a named pet. Rescuers and adopters pay nothing.
-- **Why donors give more here:** a named pet with a clear goal and a visible bar is the most effective way to ask for money, and here the ask goes to the pets who need it longest. A monthly sponsor keeps giving for exactly as long as the need lasts.
-- **What happens on adoption (planned for production):** the sponsor is told, and any unspent balance moves to the next long-wait pet from the same rescuer. That turns one sponsor into a repeat donor.
+- **Why the page should work:** people give slightly more to one identified individual than to anonymous ones, though the average effect is small ([Lee and Feeley, 2016](https://doi.org/10.1080/15534510.2016.1216891), 41 studies). Giving also rose as campaigns neared their goals ([Cryder, Loewenstein and Seltman, 2013](https://www.cmu.edu/dietrich/sds/docs/loewenstein/GoalGradient.pdf)), though [newer work](https://escholarship.org/content/qt77t0t495/qt77t0t495.pdf) disputes that. So each pet has a name, a photo and a small goal, and we'd A/B test the goal bar at launch.
+- **What happens on adoption (planned for production):** the sponsor is told, and any unspent balance moves to the next long-wait pet from the same rescuer.
 - **PetFinder.my's role:** it would host the page and pay rescuers out monthly. The model and the page need no staff time once they're running.
 
-**Illustrative maths (assumptions, not results):** if 2% of visitors sponsor at an average of RM 25, 1,000 visitors raise **RM 500** against **$0** of hosting.
+**Expected funds (an estimate, not a result):** 1.6% of visitors to nonprofit websites donated in 2025 ([M+R Benchmarks 2026](https://www.nonprofitpro.com/article/mr-benchmarks-2026-what-online-giving-growth-means-for-your-donor-file/), 180 nonprofits). At that rate and our default RM 25 gift, 1,000 visitors raise **RM 400** against **$0** of hosting, enough to fund four cats' goals. At a quarter of that rate, it's RM 100, which still funds one. Malaysian rates may differ, so a pilot should measure this first.
 
 ## Running cost per 1,000 users
 
