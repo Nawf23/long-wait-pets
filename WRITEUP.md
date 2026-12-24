@@ -1,12 +1,12 @@
 <!--
 DRAFT for the Kaggle Writeup (limit 1,500 words). Model numbers are from the Dec 24 run on the real contest data.
-Still to fill: [LIVE_LINK], [YOUTUBE_LINK], [NOTEBOOK_LINK], [GITHUB_LINK], and [PAGE_MB] (from the Claude Code step 2 summary).
+Still to fill: [YOUTUBE_LINK], [NOTEBOOK_LINK] and [GITHUB_LINK].
 Delete this comment before pasting.
 -->
 
 # Long-Wait Pets: sponsor the pets most likely to wait for a home
 
-**Live demo:** [LIVE_LINK] · **Video:** [YOUTUBE_LINK] · **Notebook:** [NOTEBOOK_LINK] · **Code:** [GITHUB_LINK]
+**Live demo:** https://long-wait-pets.pages.dev · **Video:** [YOUTUBE_LINK] · **Notebook:** [NOTEBOOK_LINK] · **Code:** [GITHUB_LINK]
 
 ## The problem
 
@@ -65,7 +65,7 @@ The number that matters for fundraising is precision in the top 10%: of the pets
 ## Running cost per 1,000 users
 
 - **Hosting:** static files on the Cloudflare Pages free plan, with no bandwidth charge. That's **$0.00 per 1,000 users**.
-- **Page weight:** about [PAGE_MB] MB per visit, and photos load only as you scroll.
+- **Page weight:** about 0.5 MB per visit, and photos load only as you scroll.
 - **Model cost:** the main model runs once in the notebook (a few minutes on Kaggle's free CPU). The browser model runs on the visitor's own device, so there are no servers and no paid AI calls.
 - **Real payments later:** each payment would carry the chosen gateway's own fee, taken from the donation, not from hosting. That's the only cost that grows with users, and it grows only when money comes in.
 
