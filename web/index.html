@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long-Wait Pets · Sponsor a pet while they wait for a home</title>
+  <meta name="description" content="A model predicts which pets will wait longest for a home. Sponsor one while they wait.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo for PetFinder.my AI Fur Good. Payments are simulated and no money moves.</div>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Long-Wait Pets</a>
+    <nav>
+      <a href="#sponsor">Sponsor</a>
+      <a href="#rescuers">For rescuers</a>
+      <a href="#how">How it works</a>
+      <a href="#mine">My sponsorships</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Some pets wait months for a home. Sponsor one while they wait.</h1>
+        <p>Our model reads each new listing and predicts which pets are likely to wait more than 100 days. Those are the pets you see here. Your sponsorship pays for their food, vaccines and extra promotion until someone takes them home.</p>
+        <a class="btn primary" href="#sponsor">Meet the pets</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span id="stat-pets">–</span><small>pets waiting longest</small></div>
+        <div class="stat"><span id="stat-raised">–</span><small>raised (simulated)</small></div>
+        <div class="stat"><span id="stat-sponsors">–</span><small>sponsorships</small></div>
+      </div>
+    </section>
+
+    <div id="sample-note" class="sample-note" hidden>You're seeing sample data. Run the Kaggle notebook and copy its export into <code>data/</code> to show real pets.</div>
+
+    <section id="sponsor" class="section">
+      <div class="section-head">
+        <h2>Pets the model expects to wait longest</h2>
+        <div class="filters">
+          <div class="seg" role="group" aria-label="Species">
+            <button data-type="all" class="on">All</button>
+            <button data-type="Dog">Dogs</button>
+            <button data-type="Cat">Cats</button>
+          </div>
+          <label>State <select id="filter-state"><option value="all">All states</option></select></label>
+          <label>Sort <select id="sort">
+            <option value="risk">Longest expected wait</option>
+            <option value="need">Furthest from goal</option>
+            <option value="age">Oldest first</option>
+          </select></label>
+        </div>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="rescuers" class="section alt">
+      <h2>For rescuers: check a listing before you post it</h2>
+      <p class="lead">Fill in your pet's details. A small model runs in your browser (nothing is sent anywhere) and tells you how likely the pet is to wait 100+ days, and which changes would help most.</p>
+      <div class="checker">
+        <form id="checker-form">
+          <div class="row">
+            <label>Species <select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+            <label>Age (months) <input type="number" name="Age" min="0" max="240" value="18"></label>
+            <label>Gender <select name="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed group</option></select></label>
+          </div>
+          <div class="row">
+            <label>Size when grown <select name="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+            <label>Fur <select name="FurLength"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+            <label>Health <select name="Health"><option value="1">Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+          </div>
+          <div class="row">
+            <label>Vaccinated <select name="Vaccinated"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+            <label>Dewormed <select name="Dewormed"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+            <label>Neutered or spayed <select name="Sterilized"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+          </div>
+          <div class="row">
+            <label>Number of pets in listing <input type="number" name="Quantity" min="1" max="20" value="1"></label>
+            <label>Adoption fee (RM) <input type="number" name="Fee" min="0" max="3000" value="0"></label>
+            <label>Photos <input type="number" name="PhotoAmt" min="0" max="30" value="1"></label>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" name="has_name" checked> Has a name</label>
+            <label class="check"><input type="checkbox" name="is_mixed" checked> Mixed breed</label>
+            <label class="check"><input type="checkbox" name="has_video"> Has a video</label>
+          </div>
+          <label class="full">Description <textarea name="Description" rows="4" placeholder="Tell adopters about their personality, habits and health."></textarea></label>
+        </form>
+        <div class="checker-result" aria-live="polite">
+          <div class="gauge"><div id="gauge-fill"></div></div>
+          <p class="risk-line"><strong id="risk-value">–</strong> chance of waiting 100+ days</p>
+          <p class="muted" id="risk-compare"></p>
+          <h3>What would help most</h3>
+          <ul id="tips"></ul>
+          <p class="muted">Vaccinating, deworming and neutering are always worth doing for the pet's health. The model can't show they shorten the wait, because in this data those pets also tend to be older.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How the model was built and tested</h2>
+      <p class="lead" id="how-lead">Loading results…</p>
+      <div class="metric-cards" id="metric-cards"></div>
+      <div class="how-grid">
+        <div class="panel">
+          <h3>Calibration</h3>
+          <p class="muted">When the model says 60%, about 60% of those pets really waited 100+ days. Dots near the line are good.</p>
+          <div id="calib-chart"></div>
+        </div>
+        <div class="panel">
+          <h3>What the model relies on</h3>
+          <div id="drivers"></div>
+        </div>
+        <div class="panel">
+          <h3>Does it work for every kind of pet?</h3>
+          <table id="slices"><thead><tr><th>Group</th><th>Pets</th><th>Long-wait rate</th><th>AUC</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="panel">
+          <h3>What it costs to run</h3>
+          <p>The site is plain files on a free static host. Pet scores are worked out once in the Kaggle notebook, and the rescuer tool runs in your browser, so there is no server and no paid AI call.</p>
+          <p class="cost"><strong id="cost-line">$0.00</strong> hosting per 1,000 visitors</p>
+          <p class="muted" id="weight-line"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mine" class="section alt">
+      <h2>My sponsorships</h2>
+      <p class="muted">Kept in this browser only. Clear them any time.</p>
+      <div id="mine-list"></div>
+      <button class="btn ghost" id="clear-mine">Clear my demo sponsorships</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built for the PetFinder.my AI Fur Good hackathon on Kaggle. Pet data comes from the contest's dataset of past listings. Payments are simulated.</p>
+    <p>Pet listings and photos are from PetFinder.my's starter datasets (PetFinder.my Adoption Prediction), used with credit for this demo.</p>
+  </footer>
+
+  <dialog id="pet-dialog" aria-labelledby="dlg-name">
+    <form method="dialog" class="dlg-close"><button aria-label="Close">×</button></form>
+    <div id="dlg-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+.wrangler/
+*.zip
+
+# Real contest photos and listings: used on the live demo, not shared as a download
+web/photos/
+web/data/pets.json
